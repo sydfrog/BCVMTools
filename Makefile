@@ -7,3 +7,8 @@ all:
 # regenerate the Windows manifest resource (only needed if app.manifest changes)
 syso:
 	go run ./tools/mksyso app.manifest rsrc_windows_amd64.syso
+
+# NightTrader (overnight crypto grid bot), a separate program in cmd/nighttrader
+nighttrader:
+	CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-s -w -H windowsgui" -o dist/NightTrader-windows-amd64.exe ./cmd/nighttrader
+	CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags "-s -w" -o dist/nighttrader-linux-amd64 ./cmd/nighttrader
